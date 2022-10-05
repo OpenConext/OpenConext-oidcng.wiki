@@ -120,6 +120,6 @@ The result:
 
 To delete tokens you have to specify the `id` and `type` and PUT this data
 ```
-curl -u eduid:secret -X PUT -H "Content-type: application/json" -d '[ {"id" : "633d332803027624bdb55098", "type" : "REFRESH"}, {"id" : "633d332703027624bdb55095","type" : "ACCESS"} ]' "http://localhost:8080/tokens"
+curl -u eduid:secret -X PUT -H "Content-type: application/json" -d '[ {"id" : "633d332803027624bdb55098", "type" : "REFRESH"}, {"id" : "633d332703027624bdb55095","type" : "ACCESS"} ]' "http://localhost:8080/v2/tokens"
 ```
 Which will return `HTTP/1.1 204`
