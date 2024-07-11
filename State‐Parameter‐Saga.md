@@ -82,7 +82,7 @@ To revert and fix the situation in release 6.1.12, we introduced a feature toggl
 | True  | `https%3A%2F%2Fexample.com` | `https%3A%2F%2Fexample.com` | `https%3A%2F%2Fexample.com` | `https%3A%2F%2Fexample.com` |
 
 ## Future situation (release 6.1.14)
-The actual correct implementation is the old situation in release 6.1.10, but with the correct bug-fix applied. The Spring boot framework used in  OIDC-NG decodes all query parameters and subsequently we use the default Java URLEncoding algorithm to encode the parameters before we redirect to the Relying Party
+The actual correct implementation is the old situation in release 6.1.10, but with the correct bug-fix applied. The Spring boot framework used in  OIDC-NG decodes all query parameters and subsequently we use the default Java URL-encoding algorithm to encode the parameters before we redirect to the Relying Party
 
 | `state_parameter_decoding_disabled` | Test parameter | Parameter NOT encoded by RestAssured test framework | Parameter in OIDC-NG | Return parameter standard encoding|
 |----------------|-------------------|------------------------------------|-------------------|-------------|
@@ -93,3 +93,5 @@ If a Relying Party does not encode the query parameters and the request is accep
 | Test parameter | Parameter NOT encoded by RestAssured test framework | Parameter in OIDC-NG | Return parameter standard encoding|
 |-------------------|------------------------------------|-------------------|-------------|
 `https://example.com` | `https://example.com` | `https://example.com` | `https%3A%2F%2Fexample.com` |
+### Best practices
+If the state parameter is used for more then to prevent CSRF Attacks and contains information about the application state, then we advice an encoding that is idempotent for URL decoding / encoding. The Base64URL encoding (not to be confused with Base64 encoding) is then the preferred encoding.
