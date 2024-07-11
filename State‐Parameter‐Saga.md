@@ -87,3 +87,6 @@ The actual correct implementation is the old situation in release 6.1.10, but wi
 | `state_parameter_decoding_disabled` | Test parameter | Parameter NOT encoded by RestAssured test framework | Parameter in OIDC-NG | Return parameter standard encoding|
 |----------------|-------------------|------------------------------------|-------------------|-------------|
 | Not Used | `https%3A%2F%2Fexample.com` | `https%3A%2F%2Fexample.com` | `https://example.com` | `https%3A%2F%2Fexample.com` |
+
+### Disclaimers 
+If a Relying Party does not encode the query parameters and the request is accepted (e.g. it does not contain forbidden characters like `{`), then the return paramaters are encode. As we do expect the RelyingParty to properly decode them, this should not pose a problem, but do note the input and output parameters are not equal then
